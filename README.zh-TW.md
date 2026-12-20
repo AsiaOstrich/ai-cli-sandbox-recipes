@@ -107,7 +107,7 @@ profile bwrap /usr/bin/bwrap flags=(unconfined) {
 | Claude Code | 2.1.353 |
 | bubblewrap | 0.12.0（Debian trixie，`node:22-trixie-slim`） |
 | agy | 1.6.1（本機有裝；未測） |
-| 主機 | Docker Desktop 29.10.2、aarch64（只測過 arm64，x86_64 未在本機測） |
+| 主機 | Docker Desktop 29.10.2、aarch64（只測過 arm64）。x86_64 未測：在 arm64 的 Mac 上用模擬跑，兩個沙箱都起不來，檢查會報 `INVALID`／`FAIL`，不會誤報通過 |
 | 最近一次本機完整執行 | 2026-12-20 |
 
 最近一次本機結果請看 `./test/run.sh` 與 `./test/mutations.sh` 的輸出。**`.github/workflows/` 的工作流程從未在 GitHub 上執行過**；Ubuntu runner 上 sysctl 這一步是否足夠，尚未驗證。「最新版本」那個 job 的用途是偵測上游改名或行為改變，偶爾變紅是預期的。

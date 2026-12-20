@@ -7,11 +7,12 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 TAG=${IMAGE_TAG:-pinned}
 IMAGE=ai-cli-sandbox-recipes-test:$TAG
 if [ "${SKIP_BUILD:-}" != 1 ]; then
+  # ${args[@]+...}: bash 3.2 (macOS /bin/bash) treats an empty array as unbound under `set -u`.
   args=()
   [ -n "${CODEX_VERSION:-}" ] && args+=(--build-arg "CODEX_VERSION=$CODEX_VERSION")
   [ -n "${SRT_VERSION:-}" ] && args+=(--build-arg "SRT_VERSION=$SRT_VERSION")
   [ -n "${CLAUDE_CODE_VERSION:-}" ] && args+=(--build-arg "CLAUDE_CODE_VERSION=$CLAUDE_CODE_VERSION")
-  docker build -q -t "$IMAGE" "${args[@]}" -f "$ROOT/test/Dockerfile" "$ROOT/test" >/dev/null || { echo "image build failed" >&2; exit 2; }
+  docker build -q -t "$IMAGE" ${args[@]+"${args[@]}"} -f "$ROOT/test/Dockerfile" "$ROOT/test" >/dev/null || { echo "image build failed" >&2; exit 2; }
 fi
 # --privileged: bubblewrap needs to create user namespaces inside the container. Test only.
 docker run --rm --privileged -v "$ROOT":/repo:ro "$IMAGE" bash -c '

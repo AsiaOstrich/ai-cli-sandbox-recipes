@@ -115,7 +115,7 @@ The CI workflow uses the sysctl.
 | Claude Code | 2.1.353 |
 | bubblewrap | 0.12.0 (Debian trixie, `node:22-trixie-slim`) |
 | agy | 1.6.1 (installed locally; not tested) |
-| Host | Docker Desktop 29.10.2, aarch64 (arm64 only; x86_64 not tested locally) |
+| Host | Docker Desktop 29.10.2, aarch64 (arm64 only). x86_64 is not tested: under emulation on an arm64 Mac neither sandbox starts, so the checks report `INVALID`/`FAIL` instead of passing |
 | Last local full run | 2026-12-20 |
 
 Results of the last local run: see the output of `./test/run.sh` and `./test/mutations.sh`. **The GitHub workflow in `.github/workflows/` has never been executed**; whether the sysctl step is enough on Ubuntu runners is unverified.
