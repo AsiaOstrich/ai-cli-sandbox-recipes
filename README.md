@@ -1,6 +1,6 @@
 # ai-cli-sandbox-recipes
 
-Copy-paste sandbox settings for **Codex CLI**, **Claude Code** and **agy**, plus a test suite that turns red when a protection is removed.
+Copy-paste sandbox settings for **Codex CLI** and **Claude Code**, plus a test suite that turns red when a protection is removed. For **agy** there are notes only: no settings file, not tested.
 
 **Who this is for:** teams adopting an AI coding CLI on developer machines or a shared Linux box, who want to be able to say
 "commands the AI runs cannot do X" and have a test that proves it.
