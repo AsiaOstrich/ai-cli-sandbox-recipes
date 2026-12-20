@@ -1,4 +1,3 @@
-# Written but not yet executed on GitHub (see README, "Known gaps").
 name: sandbox-recipes
 on:
   push:

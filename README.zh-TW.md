@@ -107,9 +107,9 @@ profile bwrap /usr/bin/bwrap flags=(unconfined) {
 | Claude Code | 2.1.353 |
 | bubblewrap | 0.12.0（Debian trixie，`node:22-trixie-slim`） |
 | agy | 1.6.1（本機有裝；未測） |
-| 主機 | Docker Desktop 29.10.2、aarch64（只測過 arm64）。x86_64 未測：在 arm64 的 Mac 上用模擬跑，兩個沙箱都起不來，檢查會報 `INVALID`／`FAIL`，不會誤報通過 |
+| 主機 | arm64：Mac 上的 Docker Desktop 29.10.2。x86_64：GitHub 代管的 `ubuntu-24.04`。在 arm64 的 Mac 上模擬 x86_64 映像不能用：兩個沙箱都起不來，檢查會報 `INVALID`／`FAIL` |
 | 最近一次本機完整執行 | 2026-12-20 |
 
-最近一次本機結果請看 `./test/run.sh` 與 `./test/mutations.sh` 的輸出。**`.github/workflows/` 的工作流程從未在 GitHub 上執行過**；Ubuntu runner 上 sysctl 這一步是否足夠，尚未驗證。「最新版本」那個 job 的用途是偵測上游改名或行為改變，偶爾變紅是預期的。
+2026-12-20 兩種架構都通過 55 項檢查，20 個突變也都被抓到（[第一次 x86_64 執行](https://github.com/AsiaOstrich/ai-cli-sandbox-recipes/actions/runs/50613946351)）。工作流程在每次推送時與每週各跑一次。「最新版本」那個 job 的用途是偵測上游改名或行為改變，偶爾變紅是預期的。
 
 授權：MIT。
