@@ -1,0 +1,32 @@
+# Codex CLI: user-level config. Copy to ~/.codex/config.toml.
+# Docs: https://developers.openai.com/codex/permissions
+#
+# IMPORTANT: do NOT put `sandbox_mode` anywhere in your config files.
+# If it appears, Codex falls back to the legacy sandbox settings and ignores
+# `default_permissions` (per the permissions docs).
+
+default_permissions = "recipe"
+
+[features]
+# Without the network proxy, the domain rules below are not enforced.
+network_proxy = true
+
+[permissions.recipe.filesystem]
+# Read-only minimal system files (enough to run common tools).
+# The home directory and everything else is not readable.
+":minimal" = "read"
+# Explicit deny for the login directory. With ":minimal" alone it is already
+# unreadable; this line keeps it denied if someone widens the profile later
+# (for example to ":root" = "read").
+"~/.codex" = "deny"
+
+[permissions.recipe.filesystem.":workspace_roots"]
+# The workspace is writable. Codex keeps .git, .codex, .agents read-only inside it.
+"." = "write"
+
+[permissions.recipe.network]
+enabled = true
+
+[permissions.recipe.network.domains]
+# Only these hosts are reachable, through Codex's built-in proxy.
+"api.openai.com" = "allow"

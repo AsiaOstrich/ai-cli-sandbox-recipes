@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyRead": ["~/.codex", "~/.gemini", "~/.claude/.credentials.json"]
+    },
+    "network": {
+      "allowedDomains": ["api.anthropic.com"],
+      "strictAllowlist": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "filesystem": {
+    "denyRead": ["~/", "~/.codex", "~/.gemini", "~/.claude/.credentials.json"],
+    "allowRead": ["."],
+    "allowWrite": ["."],
+    "denyWrite": [".claude/settings.json", ".claude/settings.local.json"]
+  },
+  "network": {
+    "allowedDomains": ["api.anthropic.com"],
+    "deniedDomains": []
+  }
+}

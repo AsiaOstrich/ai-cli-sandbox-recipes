@@ -1,0 +1,40 @@
+# Written but not yet executed on GitHub (see README, "Known gaps").
+name: sandbox-recipes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"   # weekly, Monday 03:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  pinned:
+    name: pinned tool versions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow unprivileged user namespaces on the runner
+        # Ubuntu 23.10+ restricts them via AppArmor. The sandboxes under test need them.
+        # Whether the restriction reaches --privileged containers is not verified; this lifts it anyway.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Checks (control outside the sandbox vs inside)
+        run: ./test/run.sh
+      - name: Mutations (every removed protection must turn a check red)
+        run: SKIP_BUILD=1 ./test/mutations.sh
+
+  latest:
+    name: latest tool versions (detects upstream changes)
+    runs-on: ubuntu-24.04
+    env:
+      IMAGE_TAG: latest
+      CODEX_VERSION: latest
+      SRT_VERSION: latest
+      CLAUDE_CODE_VERSION: latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: ./test/run.sh
+      - run: SKIP_BUILD=1 ./test/mutations.sh
